@@ -1,0 +1,120 @@
+.project-card {
+  width: 100%;
+  margin-bottom: clamp(40px, 6vw, 72px);
+}
+
+.project-card__link {
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---- Image ---- */
+.project-card__image-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-elevated);
+}
+
+.project-card__image {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.project-card__link:hover .project-card__image {
+  transform: scale(1.03);
+}
+
+/* ---- Info (below image) ---- */
+.project-card__info {
+  padding: 24px 4px 0;
+}
+
+.project-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.project-card__index {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+/* ---- Chips ---- */
+.project-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-card__chip {
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-text-tertiary);
+  border-radius: 2px;
+  transition: border-color var(--transition-fast);
+}
+
+.project-card__title {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.project-card__description {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  max-width: 520px;
+  margin-bottom: 14px;
+}
+
+/* ---- CTA ---- */
+.project-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity var(--transition-medium), transform var(--transition-medium);
+}
+
+.project-card__link:hover .project-card__cta {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.project-card__cta svg {
+  transition: transform var(--transition-fast);
+}
+
+.project-card__link:hover .project-card__cta svg {
+  transform: translateX(3px);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  .project-card__cta {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

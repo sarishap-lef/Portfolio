@@ -1,0 +1,49 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: var(--nav-height);
+}
+
+.hero__container {
+  padding-top: 6vh;
+  padding-bottom: 6vh;
+}
+
+.hero__role {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  position: relative;
+  padding-left: 28px;
+}
+
+.hero__role::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 1px;
+  background: var(--color-text-tertiary);
+}
+
+.hero__headline {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+  max-width: 720px;
+  color: var(--color-text-primary);
+}
+
+@media (max-width: 768px) {
+  .hero__br {
+    display: none;
+  }
+}
