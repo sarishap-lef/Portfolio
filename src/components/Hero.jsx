@@ -1,7 +1,10 @@
 import { motion } from 'framer-motion'
+import site from '../content/site'
 import './Hero.css'
 
 export default function Hero() {
+  const [line1, line2] = site.hero.headline
+
   return (
     <section className="hero" id="hero">
       <div className="container hero__container">
@@ -11,7 +14,7 @@ export default function Hero() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.1 }}
         >
-          Product Designer
+          {site.hero.role}
         </motion.div>
 
         <motion.h1
@@ -20,10 +23,12 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.25 }}
         >
-          Designing experiences that<br className="hero__br" /> make sense and feel right.
+          {line1}
+          <br className="hero__br" />
+          {line2}
         </motion.h1>
 
-        <motion.a 
+        <motion.a
           href="#projects"
           className="hero__scroll-indicator"
           initial={{ opacity: 0, y: 20 }}

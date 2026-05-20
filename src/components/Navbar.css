@@ -61,7 +61,7 @@
   font-weight: 500;
   padding: 8px 18px;
   border: 1.5px solid var(--color-text-primary);
-  border-radius: 100px;
+  border-radius: var(--radius-xl);
   transition: all var(--transition-fast);
 }
 

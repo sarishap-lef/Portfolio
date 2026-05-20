@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import aboutImg from '../assets/about.jpg'
+import site from '../content/site'
 import './AboutSection.css'
 
 export default function AboutSection() {
@@ -23,15 +24,12 @@ export default function AboutSection() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, delay: 0.15 }}
         >
-          <h2 className="about__title">About me</h2>
-          <p className="about__text">
-            I'm a product designer passionate about creating digital experiences
-            that are intuitive, thoughtful, and just a little bit delightful.
-          </p>
-          <p className="about__text">
-            Currently exploring the space between user needs and design solutions —
-            always looking for the small details that make a product feel right.
-          </p>
+          <h2 className="about__title">{site.about.title}</h2>
+          {site.about.paragraphs.map((text, i) => (
+            <p key={i} className="about__text">
+              {text}
+            </p>
+          ))}
         </motion.div>
       </div>
     </section>
