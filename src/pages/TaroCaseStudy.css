@@ -38,7 +38,7 @@
 
 .case__title {
   font-size: clamp(2.8rem, 6vw, 5rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.03em;
   line-height: 1.05;
   margin-bottom: 16px;
@@ -124,7 +124,7 @@
 
 .case__section-title {
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.02em;
   margin-bottom: 8px;
 }

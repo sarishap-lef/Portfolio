@@ -1,6 +1,16 @@
 .project-card {
-  width: 100%;
-  margin-bottom: clamp(40px, 6vw, 72px);
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition-medium), box-shadow var(--transition-medium);
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
 }
 
 .project-card__link {
@@ -12,17 +22,17 @@
 
 /* ---- Image ---- */
 .project-card__image-wrapper {
+  position: relative;
   width: 100%;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-bg-elevated);
 }
 
 .project-card__image {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  object-fit: contain;
+  object-fit: cover;
   transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
@@ -30,91 +40,94 @@
   transform: scale(1.03);
 }
 
-/* ---- Info (below image) ---- */
+/* ---- Info ---- */
 .project-card__info {
-  padding: 24px 4px 0;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
 }
 
+/* ---- Image Chip ---- */
+.project-card__image-chip {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: 2;
+}
+
+/* ---- Meta Bar ---- */
 .project-card__meta {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   margin-bottom: 12px;
-}
-
-.project-card__index {
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
   color: var(--color-text-tertiary);
-  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-/* ---- Chips ---- */
-.project-card__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.project-card__chip {
-  font-size: 0.7rem;
-  font-weight: 400;
-  letter-spacing: 0.03em;
-  padding: 4px 10px;
-  background: transparent;
-  color: var(--color-text-secondary);
-  border: 1px solid var(--color-text-tertiary);
-  border-radius: 2px;
-  transition: border-color var(--transition-fast);
+.project-card__icon {
+  font-size: 1rem;
 }
 
 .project-card__title {
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1.4rem, 2vw, 1.6rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
+  color: var(--color-text-primary);
 }
 
 .project-card__description {
-  font-size: 0.9rem;
-  font-weight: 400;
+  font-size: 0.95rem;
+  font-weight: 300;
   color: var(--color-text-secondary);
-  line-height: 1.5;
-  max-width: 520px;
-  margin-bottom: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
 }
 
-/* ---- CTA ---- */
-.project-card__cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* ---- Footer ---- */
+.project-card__footer {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto; /* pushes footer to bottom if cards stretch */
+}
+
+.project-card__footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.project-card__footer-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.project-card__footer-value {
+  font-family: 'Inter', sans-serif;
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--color-text-primary);
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity var(--transition-medium), transform var(--transition-medium);
-}
-
-.project-card__link:hover .project-card__cta {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.project-card__cta svg {
-  transition: transform var(--transition-fast);
-}
-
-.project-card__link:hover .project-card__cta svg {
-  transform: translateX(3px);
-}
-
-/* ---- Responsive ---- */
-@media (max-width: 768px) {
-  .project-card__cta {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
 }

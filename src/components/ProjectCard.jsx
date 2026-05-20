@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import './ProjectCard.css'
 
-export default function ProjectCard({ title, description, image, chips, slug, index }) {
+export default function ProjectCard({ title, description, image, chips, slug, index, timeline, company }) {
   return (
     <motion.article
       className="project-card"
@@ -13,6 +13,9 @@ export default function ProjectCard({ title, description, image, chips, slug, in
     >
       <Link to={`/project/${slug}`} className="project-card__link" aria-label={`View ${title} case study`}>
         <div className="project-card__image-wrapper">
+          {chips && chips.length > 0 && (
+            <div className="project-card__image-chip">{chips[0]}</div>
+          )}
           <img
             src={image}
             alt={`${title} project preview`}
@@ -20,25 +23,22 @@ export default function ProjectCard({ title, description, image, chips, slug, in
             loading="lazy"
           />
         </div>
-
+        
         <div className="project-card__info">
           <div className="project-card__meta">
-            <span className="project-card__index">0{index + 1}</span>
-            <div className="project-card__chips">
-              {chips.map((chip, i) => (
-                <span key={i} className="project-card__chip">{chip}</span>
-              ))}
-            </div>
+            <span className="project-card__icon">📱</span>
+            <span className="project-card__timeline">• {timeline}</span>
           </div>
+          
           <h3 className="project-card__title">{title}</h3>
           <p className="project-card__description">{description}</p>
-          <span className="project-card__cta">
-            View case study
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </span>
+          
+          <div className="project-card__footer">
+            <div className="project-card__footer-col">
+              <span className="project-card__footer-label">COMPANY</span>
+              <span className="project-card__footer-value">{company}</span>
+            </div>
+          </div>
         </div>
       </Link>
     </motion.article>

@@ -22,6 +22,18 @@ export default function Hero() {
         >
           Designing experiences that<br className="hero__br" /> make sense and feel right.
         </motion.h1>
+
+        <motion.a 
+          href="#projects"
+          className="hero__scroll-indicator"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 1 }}
+        >
+          <div className="mouse">
+            <div className="wheel"></div>
+          </div>
+        </motion.a>
       </div>
     </section>
   )

@@ -14,7 +14,7 @@ export default function Footer() {
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
           >
-            <h2 className="footer__title">Thanks for scrolling this far</h2>
+            <h2 className="footer__title">Get in touch.</h2>
             <p className="footer__subtitle">If anything caught your eye, I'd love to hear from you.</p>
 
             <div className="footer__links">
